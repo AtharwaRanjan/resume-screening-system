@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <title>AI Resume Screening</title>
+  </head>
+  <body>
+    <h2>AI Resume Screening System</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      <label>Upload Resume (PDF):</label><br />
+      <input type="file" name="resume" required /><br /><br />
+
+      <label>Job Description:</label><br />
+      <textarea name="job_description" rows="6" cols="50" required></textarea
+      ><br /><br />
+
+      <button type="submit">Analyze</button>
+    </form>
+
+    <hr />
+
+    {% if score is not none %}
+    <h3>Match Score: {{ score }}%</h3>
+    {% endif %} {% if resume_skills %}
+    <h3>Resume Skills:</h3>
+    <p>{{ resume_skills }}</p>
+    {% endif %} {% if jd_skills %}
+    <h3>Job Description Skills:</h3>
+    <p>{{ jd_skills }}</p>
+    {% endif %} {% if matched_skills %}
+    <h3 style="color: green">Matched Skills:</h3>
+    <p>{{ matched_skills }}</p>
+    {% endif %}
+
+    <!-- ✅ FIXED MISSING SKILLS DISPLAY -->
+    <h3 style="color: red">Missing Skills:</h3>
+
+    {% if missing_skills %}
+    <p>{{ missing_skills }}</p>
+    {% else %}
+    <p>None ✅</p>
+    {% endif %}
+  </body>
+</html>
